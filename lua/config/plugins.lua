@@ -1,0 +1,35 @@
+vim.cmd.colorscheme('catppuccin')
+require('nvim-tree').setup({})
+require('lualine').setup({ options = { theme = 'auto' } })
+require('gitsigns').setup({})
+require('barbar').setup({ animation = true, clickable = true, auto_hide = false })
+require('which-key').setup({})
+require('overseer').setup({})
+require('typst-preview').setup({})
+require('tree-sitter-manager').setup({
+  ensure_installed = { 'c', 'python' },
+  border = 'rounded',
+  auto_install = false,
+  highlight = true,
+})
+require('blink.cmp').setup({
+  keymap = {
+    preset = 'none',
+    ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
+    ['<C-d>'] = { 'scroll_documentation_up', 'fallback' },
+    ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
+    ['<CR>'] = { 'accept', 'fallback' },
+    ['<Tab>'] = { 'select_next', 'snippet_forward', 'fallback' },
+    ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
+  },
+  snippets = { preset = 'default' },
+  sources = { default = { 'lsp', 'snippets' } },
+  fuzzy = { implementation = 'lua' },
+  completion = { list = { selection = { preselect = true, auto_insert = false } } },
+})
+local fzf = require('fzf-lua')
+fzf.setup({})
+require('neogit').setup({ integrations = { fzf_lua = true, diffview = true } })
+for key, action in pairs({ ff = 'files', fg = 'live_grep', fb = 'buffers', fh = 'helptags' }) do
+  vim.keymap.set('n', '<leader>' .. key, fzf[action], { desc = action })
+end
