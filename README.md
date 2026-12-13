@@ -1,37 +1,79 @@
 # neovim-native
 
-Native-first refactor of Jonte-P/neovim-files. Requires Neovim 0.12+ with `vim.pack`, Git, fzf and ripgrep. A Nerd Font is recommended. Tree-sitter parsers may require a compiler and tree-sitter CLI. Install language servers separately or opt into Mason.
+These are my modernised Neovim dotfiles, based on [neovim-files](https://github.com/Jonte-P/neovim-files). They use Neovim's built-in `vim.pack` rather than a third-party plugin manager.
 
-## Isolated installation
+## Requirements
 
-Clone this repository into `~/.config/neovim-native`, then run:
+Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 
-```sh
-NVIM_APPNAME=neovim-native nvim
-```
+* **Git** is needed for native plugin installation and updates.
+* **A Nerd Font** displays the icons in Oil and other plugins. Choose a Nerd Font in your terminal, or set a suitable `guifont` in a GUI such as nvim-qt.
+* **Node.js/npm** is useful for some language servers, but is not needed to start Neovim.
+* **Language servers** must be installed separately, unless you opt into Mason.
+* **fzf** and **ripgrep (`rg`)** are recommended for `fzf-lua` search functions.
+* **Tree-sitter CLI and a C compiler** are only needed if you choose to build Tree-sitter parsers. The manager does not install any parsers automatically.
 
-First launch installs plugins. Review and commit the generated `nvim-pack-lock.json` after successful testing. On Neovim 0.12, update plugins with `:lua vim.pack.update()`; inspect them with `:lua vim.print(vim.pack.get())`; remove one with `:lua vim.pack.del({'plugin-name'})` after deleting its declaration. The `:packupdate` and `:packdel` Ex commands are not available in all Neovim versions (including 0.12.4). No lockfile is supplied because plugins have not been resolved in a running Neovim instance.
+## Configuration and keybindings
 
-Optional Mason: `NVIM_USE_MASON=1 NVIM_APPNAME=neovim-native nvim`. Use `:Mason` to install servers. Node-based servers require Node on PATH; launch from an NVM-initialised shell if applicable.
+* The global leader is **backslash** (`\\`); the local leader is **space**.
+* **`\\t`** opens [oil.nvim](https://github.com/stevearc/oil.nvim). Oil lets you work with files as editable text: press `Enter` to open, edit filenames and `:w` to apply filesystem changes. Press `g?` for help.
+* **`\\ff`** searches files, **`\\fg`** searches text, and **`\\fb`** lists buffers using fzf-lua.
+* **`\\r`** opens an Overseer task picker and **`\\rf`** toggles the task list.
+* **Which-key** displays available keybindings.
+* **blink.cmp** provides completion, using the Lua matcher and Neovim's native snippets.
+* **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
+* Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
+* The Tree-sitter manager is installed but doesn't automatically build parsers.
 
-## Changes
+## Plugin management
 
-Native package management replaces lazy.nvim. Blink uses native snippets and the Lua fuzzy matcher (no Rust build required). fzf-lua replaces Telescope; Overseer replaces compiler.nvim (task templates may need project-specific configuration). Existing buffer, diagnostic and LSP shortcuts are retained; NvimTree is replaced by Oil (`\\t` opens the file explorer). `\\r` opens the task picker; `\\rf` toggles the task list. Catppuccin, Barbar, Lualine, Neogit, Diffview, Gitsigns, Which-key and Typst Preview remain. Tree-sitter manager remains, but automatic parser installation is disabled. Oil edits the filesystem as a buffer: use `Enter` to open, edit filenames as text, and `:w` to apply changes.
+This configuration uses native `vim.pack` and does not wrap its update functionality.
 
-Language servers: pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, csharp_ls. Java and other project-specific servers may need additional setup.
+* **Install:** add a repository to `lua/config/packages.lua`, then restart Neovim.
+* **Update:** `:lua vim.pack.update()`.
+* **Inspect:** `:lua vim.print(vim.pack.get())`.
+* **Remove a plugin:** delete its declaration and associated setup code, restart, then run `:lua vim.pack.del({'plugin-name'})`.
+* **Clean up unused plugins:** run **`:PackClean`**. This small, local convenience command shows the plugins that were *not registered by `vim.pack.add()` in the current session*, and asks for confirmation before removing them. It does not update plugins or touch unrelated plugin managers. Mason is excluded because it can be enabled conditionally. Start a fresh Neovim session after editing the plugin list before cleaning.
 
-## Validation
+Note: `:packupdate` and `:packdel` are not available in Neovim 0.12.4. Use the Lua API commands above.
 
-This is an initial migration, not a runtime-tested release. Run `:checkhealth`, test completion, task execution, parser installation and LSP attachment before replacing your existing configuration. Plugin APIs and versions need verification against the installed versions.
+The `gh()` helper in `packages.lua` simply turns `owner/repo` into a GitHub URL. It is not a package manager.
 
-## Windows
+Once plugins are installed, you can commit the generated `nvim-pack-lock.json` to keep Linux and Windows on the same plugin revisions. An actual lockfile is not included here until a successful runtime installation has resolved one.
 
-For an isolated test in PowerShell:
+## Screenshot
 
-```powershell
-git clone https://github.com/Jonte-P/neovim-native "$env:LOCALAPPDATA\neovim-native"
-$env:NVIM_APPNAME = 'neovim-native'
+See the [original configuration](https://github.com/Jonte-P/neovim-files#screenshot) for an earlier screenshot. A screenshot of this new configuration can be added after testing.
+
+## Installation
+
+### Linux / macOS (replace the default configuration)
+
+```bash
+git clone https://github.com/Jonte-P/neovim-native ~/.config/nvim
 nvim
 ```
 
-Verify the active config using `:lua print(vim.fn.stdpath('config'))`. It must point to `neovim-native`, not `nvim`. Native terminal Neovim does not need a `guifont` option; a `Vim:Unknown font` error usually comes from an existing GUI-oriented font setting in the startup configuration.
+To test it **alongside** an existing configuration instead:
+
+```bash
+git clone https://github.com/Jonte-P/neovim-native ~/.config/neovim-native
+NVIM_APPNAME=neovim-native nvim
+```
+
+### Windows (PowerShell)
+
+To use this as your **default** configuration:
+
+```powershell
+git clone https://github.com/Jonte-P/neovim-native "$env:LOCALAPPDATA\nvim"
+nvim
+```
+
+For an independent test, clone into `$env:LOCALAPPDATA\neovim-native` and set `$env:NVIM_APPNAME = 'neovim-native'` before launching `nvim`.
+
+If a config directory already exists, back it up or remove it first. Previous Neovim packages and caches may remain in separate data directories. For nvim-qt, configure a GUI font actually installed on Windows; the terminal's font is configured in the terminal itself.
+
+## Notes
+
+This migration has been tested interactively on Windows but is still being refined. Run `:checkhealth` after installing the plugins, and test LSP attachment, completion, search and any Tree-sitter parsers you choose to install. Some project-specific language server and Overseer setup may still be necessary.
