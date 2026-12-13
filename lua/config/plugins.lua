@@ -1,5 +1,9 @@
 vim.cmd.colorscheme('catppuccin')
-require('nvim-tree').setup({})
+require('oil').setup({
+  default_file_explorer = true,
+  columns = { 'icon' },
+  view_options = { show_hidden = true },
+})
 require('lualine').setup({ options = { theme = 'auto' } })
 require('gitsigns').setup({})
 require('barbar').setup({ animation = true, clickable = true, auto_hide = false })
