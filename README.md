@@ -11,6 +11,8 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **Node.js/npm** is useful for some language servers, but is not needed to start Neovim.
 * **Language servers** must be installed separately, unless you opt into Mason.
 * **fzf** and **ripgrep (`rg`)** are recommended for `fzf-lua` search functions.
+* **Prettier** (for JavaScript/TypeScript/web formats) and **StyLua** (for Lua) are optional external formatters for Conform. Use your project's local Prettier when available, or install a formatter on PATH. Formatting can also fall back to LSP where supported.
+* **Node.js 22.6+** is needed for the TypeScript interactive runner's `--experimental-strip-types` flag. Only erasable TS syntax is supported; prefer project tasks/tsx for more complex TS programs.
 * **Tree-sitter CLI and a C compiler** are only needed if you choose to build Tree-sitter parsers. The manager does not install any parsers automatically.
 
 ## Configuration and keybindings
@@ -19,6 +21,10 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **`\\t`** opens [oil.nvim](https://github.com/stevearc/oil.nvim). Oil lets you work with files as editable text: press `Enter` to open, edit filenames and `:w` to apply filesystem changes. Press `g?` for help.
 * **`\\ff`** searches files, **`\\fg`** searches text, and **`\\fb`** lists buffers using fzf-lua.
 * **`\\r`** opens an Overseer task picker and **`\\rf`** toggles the task list.
+* **`\\F`** formats the current file/selection with Conform; no automatic formatting on save.
+* **`\\xx`** toggles project diagnostics and **`\\xb`** toggles current-buffer diagnostics with Trouble.
+* **mini.surround**: `sa` add surrounding, `sd` delete, `sr` replace (see `:h mini.surround`).
+* **`\\ri`** runs the current saved file in an interactive Neovim terminal (including stdin); **`\\r`** and **`\\rf`** still use Overseer.
 * **Which-key** displays available keybindings.
 * **blink.cmp** provides completion, using the Lua matcher and Neovim's native snippets.
 * **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
@@ -28,6 +34,12 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 ## Running code with Overseer
 
 Open and save a standalone source file, then use `:OverseerRun` (or `\\r`) and choose **Run current file**. This configuration supplies a task template for **Python, JavaScript (Node.js), Lua, Go, POSIX shell and PowerShell**. The interpreter must be installed and on PATH. Use `:OverseerToggle` or `\\rf` to inspect tasks and output. For projects, Overseer also discovers supported project tasks such as npm and Cargo. If no task is available, check `:checkhealth overseer` and make sure you have opened a supported filetype. TypeScript requires a project-specific runner such as tsx and is not included in the standalone template.
+
+## Formatting and interactive execution
+
+Formatting is manual: press `\\F` or use `:lua require('conform').format({ async = true, lsp_format = 'fallback' })`. For JS/TS/JSON/HTML/CSS/Markdown and similar files, Conform uses Prettier when found; for Lua it uses StyLua. External formatters are **not installed** by `vim.pack`. Check with `:ConformInfo`. No format-on-save is enabled.
+
+For scripts asking for user input, open a supported source file and press **`\\ri`**, or run `:RunFileInteractive`. A terminal split opens and enters input mode. Supported languages: JS (Node), TS (Node with type stripping), Python, Lua, Go, POSIX shell and PowerShell. The runner saves your file first and uses its containing directory as the working directory. Use **Ctrl+\\ then Ctrl+n** to leave terminal input mode, and `:q` to close the terminal window. Not all TypeScript syntax is supported by Node's type stripping; for full TS support use a project task with tsx. This feature uses the built-in terminal, **not Overseer's captured output**, so `process.stdin` and `readline` can accept input.
 
 ## Plugin management
 
