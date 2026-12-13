@@ -1,6 +1,9 @@
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
-vim.keymap.set('n', '<leader>t', '<Cmd>Oil<CR>', { desc = 'Open Oil file explorer' })
+vim.keymap.set('n', '<leader>t', function()
+  require('config.oil_sidebar').toggle()
+end, { desc = 'Toggle left Oil sidebar' })
+vim.keymap.set('n', '<leader>o', '<Cmd>Oil<CR>', { desc = 'Open Oil in current window' })
 vim.keymap.set('n', '<leader>r', ':OverseerRun<CR>', { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>rf', ':OverseerToggle<CR>', { noremap = true, silent = false })
 
