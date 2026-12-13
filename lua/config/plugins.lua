@@ -9,6 +9,10 @@ require('gitsigns').setup({})
 require('barbar').setup({ animation = true, clickable = true, auto_hide = false })
 require('which-key').setup({})
 require('overseer').setup({})
+require('config.formatting')
+require('config.diagnostics')
+require('config.surround')
+require('config.terminal')
 require('typst-preview').setup({})
 require('tree-sitter-manager').setup({
   ensure_installed = {},
