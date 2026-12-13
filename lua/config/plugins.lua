@@ -3,6 +3,9 @@ require('oil').setup({
   default_file_explorer = true,
   columns = { 'icon' },
   view_options = { show_hidden = true },
+  keymaps = {
+    ['<CR>'] = { callback = function() require('config.oil_sidebar').select() end, desc = 'Open entry (in editor pane when using sidebar)' },
+  },
 })
 require('lualine').setup({ options = { theme = 'auto' } })
 require('gitsigns').setup({})
