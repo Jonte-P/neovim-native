@@ -4,7 +4,7 @@ end
 vim.pack.add({
   gh('nvim-tree/nvim-web-devicons'),
   gh('catppuccin/nvim', 'catppuccin'),
-  gh('nvim-tree/nvim-tree.lua'),
+  gh('stevearc/oil.nvim'),
   gh('nvim-lualine/lualine.nvim'),
   gh('neovim/nvim-lspconfig'),
   gh('romus204/tree-sitter-manager.nvim'),
