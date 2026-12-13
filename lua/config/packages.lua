@@ -21,19 +21,17 @@ vim.pack.add({
   gh('folke/trouble.nvim'),
   gh('nvim-mini/mini.surround'),
   gh('folke/which-key.nvim'),
+  gh('mason-org/mason.nvim'),
   gh('chomosuke/typst-preview.nvim', nil, vim.version.range('1.*')),
 })
-if vim.env.NVIM_USE_MASON == '1' then
-  vim.pack.add({ gh('mason-org/mason.nvim') })
-  require('mason').setup()
-end
+require('mason').setup()
 
 -- Optional convenience command for cleaning unused native vim.pack plugins.
 -- "Inactive" means not registered by vim.pack.add() in this session.
 vim.api.nvim_create_user_command('PackClean', function()
   local unused = {}
   for _, plugin in ipairs(vim.pack.get(nil, { info = false })) do
-    if not plugin.active and plugin.spec and plugin.spec.name ~= 'mason.nvim' then
+    if not plugin.active and plugin.spec and plugin.spec.name then
       table.insert(unused, plugin.spec.name)
     end
   end
