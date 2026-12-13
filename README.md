@@ -16,7 +16,7 @@ Optional Mason: `NVIM_USE_MASON=1 NVIM_APPNAME=neovim-native nvim`. Use `:Mason`
 
 ## Changes
 
-Native package management replaces lazy.nvim. Blink uses native snippets and the Lua fuzzy matcher (no Rust build required). fzf-lua replaces Telescope; Overseer replaces compiler.nvim (task templates may need project-specific configuration). Existing buffer, diagnostic, LSP and file-tree shortcuts are retained. `\\r` opens the task picker; `\\rf` toggles the task list. Catppuccin, Barbar, Lualine, Neogit, Diffview, Gitsigns, Which-key and Typst Preview remain. Tree-sitter manager remains with corrected options.
+Native package management replaces lazy.nvim. Blink uses native snippets and the Lua fuzzy matcher (no Rust build required). fzf-lua replaces Telescope; Overseer replaces compiler.nvim (task templates may need project-specific configuration). Existing buffer, diagnostic and LSP shortcuts are retained; NvimTree is replaced by Oil (`\\t` opens the file explorer). `\\r` opens the task picker; `\\rf` toggles the task list. Catppuccin, Barbar, Lualine, Neogit, Diffview, Gitsigns, Which-key and Typst Preview remain. Tree-sitter manager remains, but automatic parser installation is disabled. Oil edits the filesystem as a buffer: use `Enter` to open, edit filenames as text, and `:w` to apply changes.
 
 Language servers: pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, csharp_ls. Java and other project-specific servers may need additional setup.
 
