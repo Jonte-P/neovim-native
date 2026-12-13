@@ -17,6 +17,9 @@ vim.pack.add({
   gh('lewis6991/gitsigns.nvim'),
   gh('romgrk/barbar.nvim'),
   gh('stevearc/overseer.nvim'),
+  gh('stevearc/conform.nvim'),
+  gh('folke/trouble.nvim'),
+  gh('nvim-mini/mini.surround'),
   gh('folke/which-key.nvim'),
   gh('chomosuke/typst-preview.nvim', nil, vim.version.range('1.*')),
 })
