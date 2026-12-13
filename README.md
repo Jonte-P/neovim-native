@@ -9,7 +9,7 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **Git** is needed for native plugin installation and updates.
 * **A Nerd Font** displays the icons in Oil and other plugins. Choose a Nerd Font in your terminal, or set a suitable `guifont` in a GUI such as nvim-qt.
 * **Node.js/npm** is useful for some language servers, but is not needed to start Neovim.
-* **Language servers** must be installed separately, unless you opt into Mason.
+* **Language servers** can be installed with Mason (`:Mason`) or your system package manager. Mason is enabled by default but doesn't automatically install servers.
 * **fzf** and **ripgrep (`rg`)** are recommended for `fzf-lua` search functions.
 * **Prettier** (for JavaScript/TypeScript/web formats) and **StyLua** (for Lua) are optional external formatters for Conform. Use your project's local Prettier when available, or install a formatter on PATH. Formatting can also fall back to LSP where supported.
 * **Node.js 22.6+** is needed for the TypeScript interactive runner's `--experimental-strip-types` flag. Only erasable TS syntax is supported; prefer project tasks/tsx for more complex TS programs.
@@ -55,9 +55,11 @@ This configuration uses native `vim.pack` and does not wrap its update functiona
 * **Update:** `:lua vim.pack.update()`.
 * **Inspect:** `:lua vim.print(vim.pack.get())`.
 * **Remove a plugin:** delete its declaration and associated setup code, restart, then run `:lua vim.pack.del({'plugin-name'})`.
-* **Clean up unused plugins:** run **`:PackClean`**. This small, local convenience command shows the plugins that were *not registered by `vim.pack.add()` in the current session*, and asks for confirmation before removing them. It does not update plugins or touch unrelated plugin managers. Mason is excluded because it can be enabled conditionally. Start a fresh Neovim session after editing the plugin list before cleaning.
+* **Clean up unused plugins:** run **`:PackClean`**. This small, local convenience command shows the plugins that were *not registered by `vim.pack.add()` in the current session*, and asks for confirmation before removing them. It does not update plugins or touch unrelated plugin managers. Start a fresh Neovim session after editing the plugin list before cleaning.
 
 Note: `:packupdate` and `:packdel` are not available in Neovim 0.12.4. Use the Lua API commands above.
+
+Mason is installed automatically as a Neovim plugin. Use `:Mason` to open its interface, or `:MasonInstall vtsls lua-language-server` for JavaScript/TypeScript and Lua language servers. System-installed language servers are still supported. Mason installs external tools; native `vim.lsp` handles LSP configuration.
 
 The `gh()` helper in `packages.lua` simply turns `owner/repo` into a GitHub URL. It is not a package manager.
 
