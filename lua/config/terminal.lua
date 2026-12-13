@@ -15,6 +15,18 @@ local runners = {
   powershell = function(file) return { 'pwsh', '-NoProfile', '-File', file } end,
 }
 
+local function check_typescript_node()
+  -- Native type stripping was introduced in Node.js 22.6.
+  local version = vim.fn.system({ 'node', '--version' })
+  local major, minor = version:match('v(%d+)%.(%d+)')
+  major, minor = tonumber(major), tonumber(minor)
+  if not major or major < 22 or (major == 22 and minor < 6) then
+    vim.notify('Native TypeScript execution requires Node.js 22.6+; for older versions use an Overseer project task with tsx.', vim.log.levels.ERROR)
+    return false
+  end
+  return true
+end
+
 local function run_in_terminal(cmd, file)
   vim.cmd('botright 12new')
   local term_buf = vim.api.nvim_get_current_buf()
@@ -57,6 +69,9 @@ function M.run_file()
     return
   end
 
+  if vim.bo[original].filetype == 'typescript' and not check_typescript_node() then
+    return
+  end
   if not save_source_buffer(original) then
     return
   end
@@ -80,6 +95,9 @@ function M.run_test_file()
   end
   if vim.fn.executable('node') ~= 1 then
     vim.notify('Node.js is not available on PATH.', vim.log.levels.ERROR)
+    return
+  end
+  if ft == 'typescript' and not check_typescript_node() then
     return
   end
   if not save_source_buffer(buf) then
