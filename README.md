@@ -18,7 +18,7 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 ## Configuration and keybindings
 
 * The global leader is **backslash** (`\\`); the local leader is **space**.
-* **`\\t`** opens [oil.nvim](https://github.com/stevearc/oil.nvim). Oil lets you work with files as editable text: press `Enter` to open, edit filenames and `:w` to apply filesystem changes. Press `g?` for help.
+* **`\\t`** toggles a **32-column left Oil sidebar**, and **`\\o`** opens [oil.nvim](https://github.com/stevearc/oil.nvim) normally in the current window. Selecting a file with `Enter` in the sidebar opens it in an editor pane; directory navigation stays in the sidebar. Edit filenames and press `:w` to apply changes. `g?` displays Oil help. The sidebar is managed per tab, and will not close while it contains unsaved filesystem edits.
 * **`\\ff`** searches files, **`\\fg`** searches text, and **`\\fb`** lists buffers using fzf-lua.
 * **`\\r`** opens an Overseer task picker and **`\\rf`** toggles the task list.
 * **`\\F`** formats the current file/selection with Conform; no automatic formatting on save.
