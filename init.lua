@@ -6,6 +6,7 @@ vim.o.background = 'dark'
 vim.o.termguicolors = true
 vim.o.showmode = false
 vim.o.timeoutlen = 300
+require('config.options')
 require('config.packages')
 require('config.plugins')
 require('config.keymaps')
