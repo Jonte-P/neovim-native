@@ -25,6 +25,10 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
 * The Tree-sitter manager is installed but doesn't automatically build parsers.
 
+## Running code with Overseer
+
+Open and save a standalone source file, then use `:OverseerRun` (or `\\r`) and choose **Run current file**. This configuration supplies a task template for **Python, JavaScript (Node.js), Lua, Go, POSIX shell and PowerShell**. The interpreter must be installed and on PATH. Use `:OverseerToggle` or `\\rf` to inspect tasks and output. For projects, Overseer also discovers supported project tasks such as npm and Cargo. If no task is available, check `:checkhealth overseer` and make sure you have opened a supported filetype. TypeScript requires a project-specific runner such as tsx and is not included in the standalone template.
+
 ## Plugin management
 
 This configuration uses native `vim.pack` and does not wrap its update functionality.
