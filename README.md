@@ -24,12 +24,18 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **`\\F`** formats the current file/selection with Conform; no automatic formatting on save.
 * **`\\xx`** toggles project diagnostics and **`\\xb`** toggles current-buffer diagnostics with Trouble.
 * **mini.surround**: `sa` add surrounding, `sd` delete, `sr` replace (see `:h mini.surround`).
-* **`\\ri`** runs the current saved file in an interactive Neovim terminal (including stdin); **`\\r`** and **`\\rf`** still use Overseer.
+* **`\\ri`** runs the current saved file in an interactive Neovim terminal (including stdin); **`\\rt`** runs the current JavaScript or TypeScript file using Node's built-in `node --test` runner. **`\\r`** and **`\\rf`** still use Overseer.
 * **Which-key** displays available keybindings.
 * **blink.cmp** provides completion, using the Lua matcher and Neovim's native snippets.
 * **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
 * The Tree-sitter manager is installed but doesn't automatically build parsers.
+
+## Node.js tests and persistent undo
+
+* **`\\rt`** (or `:RunCurrentTest`) runs the currently open JS/TS test file with Node's `node --test` in a native terminal; it does not run the entire project's tests. Use an npm/Overseer task for a whole-suite run.
+* **`\\ri`** continues to run interactive scripts. TypeScript execution checks for Node 22.6+ and uses `--experimental-strip-types`. Use `tsx` or your project scripts for non-erasable TS syntax.
+* **Persistent undo** is enabled using Neovim's `undofile` option, storing history in its normal state directory (not Git). Newly opened splits appear below/right; the sign column remains visible.
 
 ## Running code with Overseer
 
