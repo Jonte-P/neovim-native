@@ -24,4 +24,3 @@ if vim.env.NVIM_USE_MASON == '1' then
   vim.pack.add({ gh('mason-org/mason.nvim') })
   require('mason').setup()
 end
-vim.api.nvim_create_user_command('PackUpdate', function() vim.pack.update() end, {})
