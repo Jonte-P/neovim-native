@@ -1,6 +1,6 @@
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
-vim.keymap.set('n', "<Leader>t", [[:NvimTreeToggle<CR>]], {})
+vim.keymap.set('n', '<leader>t', '<Cmd>Oil<CR>', { desc = 'Open Oil file explorer' })
 vim.keymap.set('n', '<leader>r', ':OverseerRun<CR>', { noremap = true, silent = true })
 vim.keymap.set('n', '<leader>rf', ':OverseerToggle<CR>', { noremap = true, silent = false })
 
