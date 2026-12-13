@@ -10,7 +10,7 @@ Clone this repository into `~/.config/neovim-native`, then run:
 NVIM_APPNAME=neovim-native nvim
 ```
 
-First launch installs plugins. Review and commit the generated `nvim-pack-lock.json` after successful testing. Update with native `:packupdate` (or `:lua vim.pack.update()`). Remove inactive plugins with native `:packdel name`. No lockfile is supplied because plugins have not been resolved in a running Neovim instance.
+First launch installs plugins. Review and commit the generated `nvim-pack-lock.json` after successful testing. On Neovim 0.12, update plugins with `:lua vim.pack.update()`; inspect them with `:lua vim.print(vim.pack.get())`; remove one with `:lua vim.pack.del({'plugin-name'})` after deleting its declaration. The `:packupdate` and `:packdel` Ex commands are not available in all Neovim versions (including 0.12.4). No lockfile is supplied because plugins have not been resolved in a running Neovim instance.
 
 Optional Mason: `NVIM_USE_MASON=1 NVIM_APPNAME=neovim-native nvim`. Use `:Mason` to install servers. Node-based servers require Node on PATH; launch from an NVM-initialised shell if applicable.
 
@@ -23,3 +23,15 @@ Language servers: pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdt
 ## Validation
 
 This is an initial migration, not a runtime-tested release. Run `:checkhealth`, test completion, task execution, parser installation and LSP attachment before replacing your existing configuration. Plugin APIs and versions need verification against the installed versions.
+
+## Windows
+
+For an isolated test in PowerShell:
+
+```powershell
+git clone https://github.com/Jonte-P/neovim-native "$env:LOCALAPPDATA\neovim-native"
+$env:NVIM_APPNAME = 'neovim-native'
+nvim
+```
+
+Verify the active config using `:lua print(vim.fn.stdpath('config'))`. It must point to `neovim-native`, not `nvim`. Native terminal Neovim does not need a `guifont` option; a `Vim:Unknown font` error usually comes from an existing GUI-oriented font setting in the startup configuration.
