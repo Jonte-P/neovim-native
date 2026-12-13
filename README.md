@@ -10,7 +10,7 @@ Clone this repository into `~/.config/neovim-native`, then run:
 NVIM_APPNAME=neovim-native nvim
 ```
 
-First launch installs plugins. Review and commit the generated `nvim-pack-lock.json` after successful testing. Update with `:PackUpdate`. No lockfile is supplied because plugins have not been resolved in a running Neovim instance.
+First launch installs plugins. Review and commit the generated `nvim-pack-lock.json` after successful testing. Update with native `:packupdate` (or `:lua vim.pack.update()`). Remove inactive plugins with native `:packdel name`. No lockfile is supplied because plugins have not been resolved in a running Neovim instance.
 
 Optional Mason: `NVIM_USE_MASON=1 NVIM_APPNAME=neovim-native nvim`. Use `:Mason` to install servers. Node-based servers require Node on PATH; launch from an NVM-initialised shell if applicable.
 
