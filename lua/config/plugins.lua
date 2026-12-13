@@ -7,7 +7,7 @@ require('which-key').setup({})
 require('overseer').setup({})
 require('typst-preview').setup({})
 require('tree-sitter-manager').setup({
-  ensure_installed = { 'c', 'python' },
+  ensure_installed = { },
   border = 'rounded',
   auto_install = false,
   highlight = true,
