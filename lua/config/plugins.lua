@@ -16,6 +16,7 @@ require('config.formatting')
 require('config.diagnostics')
 require('config.surround')
 require('config.terminal')
+require('config.dap')
 require('typst-preview').setup({})
 require('tree-sitter-manager').setup({
   ensure_installed = {},
