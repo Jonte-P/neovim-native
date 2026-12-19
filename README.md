@@ -8,7 +8,7 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 
 * **Git** is needed for native plugin installation and updates.
 * **A Nerd Font** displays the icons in Oil and other plugins. Choose a Nerd Font in your terminal, or set a suitable `guifont` in a GUI such as nvim-qt.
-* **Node.js/npm** is useful for some language servers, but is not needed to start Neovim.
+* **Node.js/npm** is useful for some language servers and is required for JavaScript/TypeScript debugging, but is not needed to start Neovim.
 * **Language servers** can be installed with Mason (`:Mason`) or your system package manager. Mason is enabled by default but doesn't automatically install servers.
 * **fzf** and **ripgrep (`rg`)** are recommended for `fzf-lua` search functions.
 * **Prettier** (for JavaScript/TypeScript/web formats) and **StyLua** (for Lua) are optional external formatters for Conform. Use your project's local Prettier when available, or install a formatter on PATH. Formatting can also fall back to LSP where supported.
@@ -25,7 +25,7 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **`\\xx`** toggles project diagnostics and **`\\xb`** toggles current-buffer diagnostics with Trouble.
 * **mini.surround**: `sa` add surrounding, `sd` delete, `sr` replace (see `:h mini.surround`).
 * **`\\ri`** runs the current saved file in an interactive Neovim terminal (including stdin); **`\\rt`** runs the current JavaScript or TypeScript file using Node's built-in `node --test` runner. **`\\r`** and **`\\rf`** still use Overseer.
-* **Which-key** displays available keybindings.
+* **DAP debugger**: `\\db` toggle breakpoint, `\\dc` start/continue, `\\dn` step over, `\\di` step into, `\\do` step out, `\\du` toggle debug UI, `\\dq` terminate, and `\\de` evaluate expression.\n* **Which-key** displays available keybindings.
 * **blink.cmp** provides completion, using the Lua matcher and Neovim's native snippets.
 * **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
@@ -46,6 +46,33 @@ Open and save a standalone source file, then use `:OverseerRun` (or `\\r`) and c
 Formatting is manual: press `\\F` or use `:lua require('conform').format({ async = true, lsp_format = 'fallback' })`. For JS/TS/JSON/HTML/CSS/Markdown and similar files, Conform uses Prettier when found; for Lua it uses StyLua. External formatters are **not installed** by `vim.pack`. Check with `:ConformInfo`. No format-on-save is enabled.
 
 For scripts asking for user input, open a supported source file and press **`\\ri`**, or run `:RunFileInteractive`. A terminal split opens and enters input mode. Supported languages: JS (Node), TS (Node with type stripping), Python, Lua, Go, POSIX shell and PowerShell. The runner saves your file first and uses its containing directory as the working directory. Use **Ctrl+\\ then Ctrl+n** to leave terminal input mode, and `:q` to close the terminal window. Not all TypeScript syntax is supported by Node's type stripping; for full TS support use a project task with tsx. This feature uses the built-in terminal, **not Overseer's captured output**, so `process.stdin` and `readline` can accept input.
+
+## Debugging JavaScript and TypeScript
+
+This config includes [nvim-dap](https://github.com/mfussenegger/nvim-dap), [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui), and its required `nvim-nio` plugin. `vim.pack` installs these plugins, but the **external Node.js debug adapter** must be installed separately through Mason:
+
+```vim
+:MasonInstall js-debug-adapter
+```
+
+Open a saved JavaScript file within your project directory and run `:DapCheck` to verify Node.js and the adapter are available. Then press `\\db` on a line to set a breakpoint and `\\dc` to select **Launch current JavaScript file** or **Attach to Node.js process**. The DAP UI opens when a session begins and closes when it ends.
+
+| Shortcut | Debug action |
+| --- | --- |
+| `\\db` | Toggle breakpoint |
+| `\\dc` | Start or continue |
+| `\\dn` | Step over |
+| `\\di` | Step into |
+| `\\do` | Step out |
+| `\\du` | Toggle debugger UI |
+| `\\dq` | Terminate |
+| `\\de` | Evaluate expression under cursor or selection |
+
+For standalone `.ts` files, **Launch current TypeScript file (Node type stripping)** runs Node with `--experimental-strip-types` and requires **Node 22.6+**. This only handles erasable TypeScript syntax. When debugging a compiled TypeScript project, `tsx` project, or a more complex npm application, use the project's debugging setup, source maps and an appropriate `.vscode/launch.json` instead. You can manually load compatible settings using `:DapLoadLaunchJson` from the project root (with `type: "pwa-node"`).
+
+The launch configuration uses a TCP debug server started with `node` and the Mason-installed `dapDebugServer.js`, which avoids differences between Windows `.cmd` shims and Unix executables. It uses `integratedTerminal` for the launched process; the precise interactive console behaviour can vary with platform and adapter.
+
+The debugger is intentionally configured **only for Node.js-based JavaScript/TypeScript**. Browser debugging and other languages can be added later if useful. For running code without debugging, keep using `\\ri`, `\\rt` and Overseer.
 
 ## Plugin management
 
