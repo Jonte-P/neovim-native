@@ -22,6 +22,9 @@ vim.pack.add({
   gh('nvim-mini/mini.surround'),
   gh('folke/which-key.nvim'),
   gh('mason-org/mason.nvim'),
+  gh('mfussenegger/nvim-dap'),
+  gh('nvim-neotest/nvim-nio'),
+  gh('rcarriga/nvim-dap-ui'),
   gh('chomosuke/typst-preview.nvim', nil, vim.version.range('1.*')),
 })
 require('mason').setup()
