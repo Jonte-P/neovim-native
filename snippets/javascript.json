@@ -1,0 +1,61 @@
+{
+  "Async arrow function": {
+    "prefix": "afn",
+    "description": "Async arrow function",
+    "body": [
+      "const ${1:name} = async (${2:args}) => {",
+      "  ${0:// TODO}",
+      "}"
+    ]
+  },
+  "Try/catch": {
+    "prefix": "tryc",
+    "description": "Handle an awaited operation with try/catch",
+    "body": [
+      "try {",
+      "  ${1:await operation()}",
+      "} catch (${2:error}) {",
+      "  console.error(${2:error})",
+      "}"
+    ]
+  },
+  "Node test": {
+    "prefix": "ntest",
+    "description": "Node.js test with strict assertions",
+    "body": [
+      "import test from 'node:test'",
+      "import assert from 'node:assert/strict'",
+      "",
+      "test('${1:description}', () => {",
+      "  assert.strictEqual(${2:actual}, ${3:expected})",
+      "  $0",
+      "})"
+    ]
+  },
+  "Readline question": {
+    "prefix": "rlquestion",
+    "description": "Ask for terminal input using node:readline/promises",
+    "body": [
+      "import { createInterface } from 'node:readline/promises'",
+      "",
+      "const rl = createInterface({ input: process.stdin, output: process.stdout })",
+      "try {",
+      "  const ${1:answer} = await rl.question('${2:Question?} ')",
+      "  $0",
+      "} finally {",
+      "  rl.close()",
+      "}"
+    ]
+  },
+  "ES module class": {
+    "prefix": "eclass",
+    "description": "Export a class with a constructor",
+    "body": [
+      "export class ${1:ClassName} {",
+      "  constructor(${2:args}) {",
+      "    $0",
+      "  }",
+      "}"
+    ]
+  }
+}
