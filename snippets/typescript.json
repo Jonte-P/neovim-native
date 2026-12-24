@@ -1,0 +1,53 @@
+{
+  "Typed arrow function": {
+    "prefix": "tfn",
+    "description": "Typed arrow function",
+    "body": [
+      "const ${1:name} = (${2:arg}: ${3:string}): ${4:void} => {",
+      "  $0",
+      "}"
+    ]
+  },
+  "Type alias": {
+    "prefix": "talias",
+    "description": "TypeScript type alias",
+    "body": [
+      "type ${1:Name} = {",
+      "  ${2:property}: ${3:string}",
+      "  $0",
+      "}"
+    ]
+  },
+  "Interface": {
+    "prefix": "tinterface",
+    "description": "TypeScript interface",
+    "body": [
+      "interface ${1:Name} {",
+      "  ${2:property}: ${3:string}",
+      "  $0",
+      "}"
+    ]
+  },
+  "Async typed function": {
+    "prefix": "tasync",
+    "description": "Typed async function",
+    "body": [
+      "async function ${1:name}(${2:args}): Promise<${3:void}> {",
+      "  $0",
+      "}"
+    ]
+  },
+  "Node test (TypeScript)": {
+    "prefix": "tntest",
+    "description": "Node.js test with strict assertions",
+    "body": [
+      "import test from 'node:test'",
+      "import assert from 'node:assert/strict'",
+      "",
+      "test('${1:description}', () => {",
+      "  assert.strictEqual(${2:actual}, ${3:expected})",
+      "  $0",
+      "})"
+    ]
+  }
+}
