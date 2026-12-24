@@ -34,10 +34,23 @@ require('blink.cmp').setup({
     ['<Tab>'] = { 'select_next', 'snippet_forward', 'fallback' },
     ['<S-Tab>'] = { 'select_prev', 'snippet_backward', 'fallback' },
   },
-  snippets = { preset = 'default' },
-  sources = { default = { 'lsp', 'snippets' } },
+  snippets = { preset = 'default' }, -- native vim.snippet
+  sources = {
+    default = { 'lsp', 'snippets' },
+    providers = {
+      snippets = {
+        opts = {
+          friendly_snippets = true,
+          search_paths = { vim.fn.stdpath('config') .. '/snippets' },
+        },
+      },
+    },
+  },
   fuzzy = { implementation = 'lua' },
-  completion = { list = { selection = { preselect = true, auto_insert = false } } },
+  completion = {
+    list = { selection = { preselect = true, auto_insert = false } },
+    documentation = { auto_show = true, auto_show_delay_ms = 350 },
+  },
 })
 local fzf = require('fzf-lua')
 fzf.setup({})
