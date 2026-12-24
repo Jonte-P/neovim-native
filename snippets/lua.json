@@ -1,0 +1,58 @@
+{
+  "Lua module": {
+    "prefix": "lmod",
+    "description": "Lua module returning a table",
+    "body": [
+      "local M = {}",
+      "",
+      "function M.${1:run}(${2:args})",
+      "  $0",
+      "end",
+      "",
+      "return M"
+    ]
+  },
+  "Local function": {
+    "prefix": "lfn",
+    "description": "Local Lua function",
+    "body": [
+      "local function ${1:name}(${2:args})",
+      "  $0",
+      "end"
+    ]
+  },
+  "Protected call": {
+    "prefix": "lpcall",
+    "description": "pcall with error handling",
+    "body": [
+      "local ok, result = pcall(${1:function_name}, ${2:args})",
+      "if not ok then",
+      "  vim.notify(tostring(result), vim.log.levels.ERROR)",
+      "  return",
+      "end",
+      "$0"
+    ]
+  },
+  "Neovim keymap": {
+    "prefix": "lkeymap",
+    "description": "Set a native Neovim keymap",
+    "body": [
+      "vim.keymap.set('${1:n}', '${2:<leader>x}', function()",
+      "  $0",
+      "end, { desc = '${3:Description}' })"
+    ]
+  },
+  "Neovim autocmd": {
+    "prefix": "lautocmd",
+    "description": "Create a Neovim autocommand",
+    "body": [
+      "vim.api.nvim_create_autocmd('${1:BufWritePre}', {",
+      "  group = vim.api.nvim_create_augroup('${2:MyGroup}', { clear = true }),",
+      "  pattern = '${3:*}',",
+      "  callback = function(args)",
+      "    $0",
+      "  end,",
+      "})"
+    ]
+  }
+}
