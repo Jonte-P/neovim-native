@@ -26,10 +26,22 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **mini.surround**: `sa` add surrounding, `sd` delete, `sr` replace (see `:h mini.surround`).
 * **`\\ri`** runs the current saved file in an interactive Neovim terminal (including stdin); **`\\rt`** runs the current JavaScript or TypeScript file using Node's built-in `node --test` runner. **`\\r`** and **`\\rf`** still use Overseer.
 * **DAP debugger**: `\\db` toggle breakpoint, `\\dc` start/continue, `\\dn` step over, `\\di` step into, `\\do` step out, `\\du` toggle debug UI, `\\dq` terminate, and `\\de` evaluate expression.\n* **Which-key** displays available keybindings.
-* **blink.cmp** provides completion, using the Lua matcher and Neovim's native snippets.
+* **blink.cmp** provides completion with native `vim.snippet`, friendly-snippets, and custom JS/TS/Lua snippets. Documentation appears 350 ms after selecting a completion item, where available.
 * **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
 * The Tree-sitter manager is installed but doesn't automatically build parsers.
+
+## Snippets and completion
+
+[blink.cmp](https://github.com/Saghen/blink.cmp) uses Neovim's built-in `vim.snippet` engine. It loads [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) and the custom VS Code-compatible snippet definitions from `snippets/`. No LuaSnip installation or Tree-sitter CLI is required.
+
+* **JavaScript** (`javascript.json`): `afn` (async arrow function), `tryc` (try/catch), `ntest` (Node.js test), `rlquestion` (terminal readline), `eclass` (exported class).
+* **TypeScript** (`typescript.json`): `tfn` (typed function), `talias` (type), `tinterface` (interface), `tasync` (async function), `tntest` (test).
+* **Lua** (`lua.json`): `lmod` (module), `lfn` (local function), `lpcall` (error handling), `lkeymap` (keymap), `lautocmd` (autocommand).
+
+Type a prefix in insert mode and select its snippet from the blink completion menu. **Enter** accepts the selected completion; **Tab / Shift+Tab** navigate snippet placeholders (and continue to select menu candidates when the completion menu is open). **Ctrl+Space** opens completion or documentation. Documentation is shown automatically after **350 ms** when a candidate provides it; not all snippet entries offer a separate documentation preview, but their expansion is available upon acceptance.
+
+The `snippets/package.json` file maps each language to its JSON file. Edit these files to add personal snippets, using standard VS Code snippet syntax (`$1`, `${1:placeholder}`, `$0`). Keep JSON valid. The search directory uses `vim.fn.stdpath('config')`, so it works on both Windows and Linux, including when using `NVIM_APPNAME`.
 
 ## Node.js tests and persistent undo
 
