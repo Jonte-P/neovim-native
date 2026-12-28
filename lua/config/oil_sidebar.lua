@@ -82,8 +82,26 @@ function M.select()
         vim.cmd('rightbelow vsplit')
         target = vim.api.nvim_get_current_win()
       end
+      local previous = vim.api.nvim_win_get_buf(target)
+      -- Reuse the editing window. If it held Neovim's initial, untouched
+      -- [No Name] buffer, remove that buffer from the buffer list as well.
+      -- vim_win_set_buf() alone leaves the empty buffer behind in Barbar.
+      local disposable = previous ~= buf
+        and vim.api.nvim_buf_is_valid(previous)
+        and vim.bo[previous].buftype == ''
+        and not vim.bo[previous].modified
+        and vim.api.nvim_buf_get_name(previous) == ''
+        and vim.api.nvim_buf_line_count(previous) == 1
+        and vim.api.nvim_buf_get_lines(previous, 0, 1, false)[1] == ''
+
       vim.api.nvim_win_set_buf(target, buf)
       vim.api.nvim_set_current_win(target)
+
+      -- Never delete a buffer still displayed in another window.
+      if disposable and vim.api.nvim_buf_is_valid(previous)
+        and #vim.fn.win_findbuf(previous) == 0 then
+        vim.api.nvim_buf_delete(previous, { force = false })
+      end
     end,
   })
 end
