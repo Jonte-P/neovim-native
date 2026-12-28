@@ -140,7 +140,10 @@ If a config directory already exists, back it up or remove it first. Previous Ne
 
 ### Neovim-Qt GUI font on Windows
 
-The included `ginit.vim` sets `guifont=Cascadia Mono:h11` automatically when launching **nvim-qt** on Windows. The GUI loads this file after `init.lua`; regular terminal Neovim ignores it. The font must already be installed on Windows. To change it, edit `ginit.vim` (rather than the shared `init.lua`). On Linux, the Windows-specific font setting is skipped.
+The included `ginit.vim` sets **Cascadia Mono at 11 pt** for Neovim-Qt on Windows using the GUI's `:GuiFont!` command, with a `guifont` fallback. Unlike `init.lua`, this file runs after Neovim-Qt's GUI commands become available; terminal Neovim ignores it. The font must already be installed on Windows.
+
+After pulling changes and restarting nvim-qt, check the selected font using `:GuiFont`. If it still displays `monospace:h11`, use `:scriptnames` and look for `ginit.vim` to confirm that the GUI actually sourced the file. Also run `:echo stdpath('config')` to confirm which configuration directory it loaded. This configuration is intended for `%LOCALAPPDATA%\\nvim\\ginit.vim` when using the default application name.
+
 
 ## Notes
 
