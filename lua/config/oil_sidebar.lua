@@ -51,10 +51,23 @@ function M.select()
     return require('oil').select()
   end
   local tab = current_tab()
-  -- Let Oil handle directories normally, while opening files in an editor window.
+  -- Keep directory navigation in the sidebar; open regular files in an editor window.
   require('oil').select({
     handle_buffer_callback = function(buf)
       if not vim.api.nvim_buf_is_valid(buf) then return end
+
+      -- Oil directories are buffers too. Keep them inside the sidebar;
+      -- only send ordinary files to the editing window.
+      -- Oil's local file adapter uses oil:// URLs for directory buffers.
+      local name = vim.api.nvim_buf_get_name(buf)
+      if vim.startswith(name, 'oil://') then
+        if vim.api.nvim_win_is_valid(win) then
+          vim.api.nvim_win_set_buf(win, buf)
+          vim.api.nvim_set_current_win(win)
+        end
+        return
+      end
+
       local target
       for _, candidate in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
         if candidate ~= win and vim.api.nvim_win_is_valid(candidate) then
