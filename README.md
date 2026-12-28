@@ -137,6 +137,11 @@ For an independent test, clone into `$env:LOCALAPPDATA\neovim-native` and set `$
 
 If a config directory already exists, back it up or remove it first. Previous Neovim packages and caches may remain in separate data directories. For nvim-qt, configure a GUI font actually installed on Windows; the terminal's font is configured in the terminal itself.
 
+
+### Neovim-Qt GUI font on Windows
+
+The included `ginit.vim` sets `guifont=Cascadia Mono:h11` automatically when launching **nvim-qt** on Windows. The GUI loads this file after `init.lua`; regular terminal Neovim ignores it. The font must already be installed on Windows. To change it, edit `ginit.vim` (rather than the shared `init.lua`). On Linux, the Windows-specific font setting is skipped.
+
 ## Notes
 
 This migration has been tested interactively on Windows but is still being refined. Run `:checkhealth` after installing the plugins, and test LSP attachment, completion, search and any Tree-sitter parsers you choose to install. Some project-specific language server and Overseer setup may still be necessary.
