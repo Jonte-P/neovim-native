@@ -17,15 +17,15 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 
 ## Configuration and keybindings
 
-* The global leader is **backslash** (`\\`); the local leader is **space**.
-* **`\\t`** toggles a **32-column left Oil sidebar**, and **`\\o`** opens [oil.nvim](https://github.com/stevearc/oil.nvim) normally in the current window. Pressing `Enter` on a directory navigates within the sidebar, while pressing `Enter` on a file opens it in an editor pane. Press `-` to navigate to the parent directory. When the first file replaces an untouched startup `[No Name]` buffer, that empty buffer is cleaned up automatically. Other buffers are preserved. Edit filenames and press `:w` to apply changes. `g?` displays Oil help. The sidebar is managed per tab, and will not close while it contains unsaved filesystem edits.
-* **`\\ff`** searches files, **`\\fg`** searches text, and **`\\fb`** lists buffers using fzf-lua.
-* **`\\r`** opens an Overseer task picker and **`\\rf`** toggles the task list.
-* **`\\F`** formats the current file/selection with Conform; no automatic formatting on save.
-* **`\\xx`** toggles project diagnostics and **`\\xb`** toggles current-buffer diagnostics with Trouble.
+* The global leader is **backslash** (`\`); the local leader is **space**.
+* **`\t`** toggles a **32-column left Oil sidebar**, and **`\o`** opens [oil.nvim](https://github.com/stevearc/oil.nvim) normally in the current window. Pressing `Enter` on a directory navigates within the sidebar, while pressing `Enter` on a file opens it in an editor pane. Press `-` to navigate to the parent directory. When the first file replaces an untouched startup `[No Name]` buffer, that empty buffer is cleaned up automatically. Other buffers are preserved. Edit filenames and press `:w` to apply changes. `g?` displays Oil help. The sidebar is managed per tab, and will not close while it contains unsaved filesystem edits.
+* **`\ff`** searches files, **`\fg`** searches text, and **`\fb`** lists buffers using fzf-lua.
+* **`\r`** opens an Overseer task picker and **`\rf`** toggles the task list.
+* **`\F`** formats the current file/selection with Conform; no automatic formatting on save.
+* **`\xx`** toggles project diagnostics and **`\xb`** toggles current-buffer diagnostics with Trouble.
 * **mini.surround**: `sa` add surrounding, `sd` delete, `sr` replace (see `:h mini.surround`).
-* **`\\ri`** runs the current saved file in an interactive Neovim terminal (including stdin); **`\\rt`** runs the current JavaScript or TypeScript file using Node's built-in `node --test` runner. **`\\r`** and **`\\rf`** still use Overseer.
-* **DAP debugger**: `\\db` toggle breakpoint, `\\dc` start/continue, `\\dn` step over, `\\di` step into, `\\do` step out, `\\du` toggle debug UI, `\\dq` terminate, and `\\de` evaluate expression.\n* **Which-key** displays available keybindings.
+* **`\ri`** runs the current saved file in an interactive Neovim terminal (including stdin); **`\rt`** runs the current JavaScript or TypeScript file using Node's built-in `node --test` runner. **`\r`** and **`\rf`** still use Overseer.
+* **DAP debugger**: `\db` toggle breakpoint, `\dc` start/continue, `\dn` step over, `\di` step into, `\do` step out, `\du` toggle debug UI, `\dq` terminate, and `\de` evaluate expression.\n* **Which-key** displays available keybindings.
 * **blink.cmp** provides completion with native `vim.snippet`, friendly-snippets, and custom JS/TS/Lua snippets. Documentation appears 350 ms after selecting a completion item, where available.
 * **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
@@ -45,19 +45,19 @@ The `snippets/package.json` file maps each language to its JSON file. Edit these
 
 ## Node.js tests and persistent undo
 
-* **`\\rt`** (or `:RunCurrentTest`) runs the currently open JS/TS test file with Node's `node --test` in a native terminal; it does not run the entire project's tests. Use an npm/Overseer task for a whole-suite run.
-* **`\\ri`** continues to run interactive scripts. TypeScript execution checks for Node 22.6+ and uses `--experimental-strip-types`. Use `tsx` or your project scripts for non-erasable TS syntax.
+* **`\rt`** (or `:RunCurrentTest`) runs the currently open JS/TS test file with Node's `node --test` in a native terminal; it does not run the entire project's tests. Use an npm/Overseer task for a whole-suite run.
+* **`\ri`** continues to run interactive scripts. TypeScript execution checks for Node 22.6+ and uses `--experimental-strip-types`. Use `tsx` or your project scripts for non-erasable TS syntax.
 * **Persistent undo** is enabled using Neovim's `undofile` option, storing history in its normal state directory (not Git). Newly opened splits appear below/right; the sign column remains visible.
 
 ## Running code with Overseer
 
-Open and save a standalone source file, then use `:OverseerRun` (or `\\r`) and choose **Run current file**. This configuration supplies a task template for **Python, JavaScript (Node.js), Lua, Go, POSIX shell and PowerShell**. The interpreter must be installed and on PATH. Use `:OverseerToggle` or `\\rf` to inspect tasks and output. For projects, Overseer also discovers supported project tasks such as npm and Cargo. If no task is available, check `:checkhealth overseer` and make sure you have opened a supported filetype. TypeScript requires a project-specific runner such as tsx and is not included in the standalone template.
+Open and save a standalone source file, then use `:OverseerRun` (or `\r`) and choose **Run current file**. This configuration supplies a task template for **Python, JavaScript (Node.js), Lua, Go, POSIX shell and PowerShell**. The interpreter must be installed and on PATH. Use `:OverseerToggle` or `\rf` to inspect tasks and output. For projects, Overseer also discovers supported project tasks such as npm and Cargo. If no task is available, check `:checkhealth overseer` and make sure you have opened a supported filetype. TypeScript requires a project-specific runner such as tsx and is not included in the standalone template.
 
 ## Formatting and interactive execution
 
-Formatting is manual: press `\\F` or use `:lua require('conform').format({ async = true, lsp_format = 'fallback' })`. For JS/TS/JSON/HTML/CSS/Markdown and similar files, Conform uses Prettier when found; for Lua it uses StyLua. External formatters are **not installed** by `vim.pack`. Check with `:ConformInfo`. No format-on-save is enabled.
+Formatting is manual: press `\F` or use `:lua require('conform').format({ async = true, lsp_format = 'fallback' })`. For JS/TS/JSON/HTML/CSS/Markdown and similar files, Conform uses Prettier when found; for Lua it uses StyLua. External formatters are **not installed** by `vim.pack`. Check with `:ConformInfo`. No format-on-save is enabled.
 
-For scripts asking for user input, open a supported source file and press **`\\ri`**, or run `:RunFileInteractive`. A terminal split opens and enters input mode. Supported languages: JS (Node), TS (Node with type stripping), Python, Lua, Go, POSIX shell and PowerShell. The runner saves your file first and uses its containing directory as the working directory. Use **Ctrl+\\ then Ctrl+n** to leave terminal input mode, and `:q` to close the terminal window. Not all TypeScript syntax is supported by Node's type stripping; for full TS support use a project task with tsx. This feature uses the built-in terminal, **not Overseer's captured output**, so `process.stdin` and `readline` can accept input.
+For scripts asking for user input, open a supported source file and press **`\ri`**, or run `:RunFileInteractive`. A terminal split opens and enters input mode. Supported languages: JS (Node), TS (Node with type stripping), Python, Lua, Go, POSIX shell and PowerShell. The runner saves your file first and uses its containing directory as the working directory. Use **Ctrl+\ then Ctrl+n** to leave terminal input mode, and `:q` to close the terminal window. Not all TypeScript syntax is supported by Node's type stripping; for full TS support use a project task with tsx. This feature uses the built-in terminal, **not Overseer's captured output**, so `process.stdin` and `readline` can accept input.
 
 ## Debugging JavaScript and TypeScript
 
@@ -67,24 +67,24 @@ This config includes [nvim-dap](https://github.com/mfussenegger/nvim-dap), [nvim
 :MasonInstall js-debug-adapter
 ```
 
-Open a saved JavaScript file within your project directory and run `:DapCheck` to verify Node.js and the adapter are available. Then press `\\db` on a line to set a breakpoint and `\\dc` to select **Launch current JavaScript file** or **Attach to Node.js process**. The DAP UI opens when a session begins and closes when it ends.
+Open a saved JavaScript file within your project directory and run `:DapCheck` to verify Node.js and the adapter are available. Then press `\db` on a line to set a breakpoint and `\dc` to select **Launch current JavaScript file** or **Attach to Node.js process**. The DAP UI opens when a session begins and closes when it ends.
 
 | Shortcut | Debug action |
 | --- | --- |
-| `\\db` | Toggle breakpoint |
-| `\\dc` | Start or continue |
-| `\\dn` | Step over |
-| `\\di` | Step into |
-| `\\do` | Step out |
-| `\\du` | Toggle debugger UI |
-| `\\dq` | Terminate |
-| `\\de` | Evaluate expression under cursor or selection |
+| `\db` | Toggle breakpoint |
+| `\dc` | Start or continue |
+| `\dn` | Step over |
+| `\di` | Step into |
+| `\do` | Step out |
+| `\du` | Toggle debugger UI |
+| `\dq` | Terminate |
+| `\de` | Evaluate expression under cursor or selection |
 
 For standalone `.ts` files, **Launch current TypeScript file (Node type stripping)** runs Node with `--experimental-strip-types` and requires **Node 22.6+**. This only handles erasable TypeScript syntax. When debugging a compiled TypeScript project, `tsx` project, or a more complex npm application, use the project's debugging setup, source maps and an appropriate `.vscode/launch.json` instead. You can manually load compatible settings using `:DapLoadLaunchJson` from the project root (with `type: "pwa-node"`).
 
 The launch configuration uses a TCP debug server started with `node` and the Mason-installed `dapDebugServer.js`, which avoids differences between Windows `.cmd` shims and Unix executables. It uses `integratedTerminal` for the launched process; the precise interactive console behaviour can vary with platform and adapter.
 
-The debugger is intentionally configured **only for Node.js-based JavaScript/TypeScript**. Browser debugging and other languages can be added later if useful. For running code without debugging, keep using `\\ri`, `\\rt` and Overseer.
+The debugger is intentionally configured **only for Node.js-based JavaScript/TypeScript**. Browser debugging and other languages can be added later if useful. For running code without debugging, keep using `\ri`, `\rt` and Overseer.
 
 ## Plugin management
 
@@ -147,4 +147,4 @@ After pulling changes and restarting nvim-qt, check the selected font using `:Gu
 
 ## Notes
 
-This migration has been tested interactively on Windows but is still being refined. Run `:checkhealth` after installing the plugins, and test LSP attachment, completion, search and any Tree-sitter parsers you choose to install. Some project-specific language server and Overseer setup may still be necessary.
+This migration has been tested interactively on Windows and Linux but is still being refined. Run `:checkhealth` after installing the plugins, and test LSP attachment, completion, search and any Tree-sitter parsers you choose to install. Some project-specific language server and Overseer setup may still be necessary.
