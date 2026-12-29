@@ -19,7 +19,6 @@ vim.pack.add({
   gh('stevearc/overseer.nvim'),
   gh('stevearc/conform.nvim'),
   gh('folke/trouble.nvim'),
-  gh('nvim-mini/mini.surround'),
   gh('folke/which-key.nvim'),
   gh('mason-org/mason.nvim'),
   gh('mfussenegger/nvim-dap'),
