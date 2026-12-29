@@ -56,9 +56,9 @@ Open and save a standalone source file, then use `:OverseerRun` (or `\r`) and ch
 
 Formatting is manual: press `\F` or use `:lua require('conform').format({ async = true, lsp_format = 'fallback' })`. For JS/TS/JSON/HTML/CSS/Markdown and similar files, Conform uses Prettier when found; for Lua it uses StyLua. External formatters are **not installed** by `vim.pack`. Check with `:ConformInfo`. No format-on-save is enabled.
 
-For programs that read from standard input (for example, Node.js `readline`), use **Overseer**: run the desired task with `:OverseerRun` or `\\r`, then open its terminal/output from the Overseer task list (`:OverseerToggle` or `\\rf`). Enter terminal-input mode with `i` or `:startinsert` if needed. Overseer's terminal buffer can forward input to a running task; opening the task output after it has already finished will not restart the program. For more complex TypeScript execution use an npm/project task with `tsx`.
+For programs that read from standard input (for example, Node.js `readline`), use **Overseer**: run the desired task with `:OverseerRun` or `\r`, then open its terminal/output from the Overseer task list (`:OverseerToggle` or `\rf`). Enter terminal-input mode with `i` or `:startinsert` if needed. Overseer's terminal buffer can forward input to a running task; opening the task output after it has already finished will not restart the program. For more complex TypeScript execution use an npm/project task with `tsx`.
 
-**To leave terminal-input mode and close the pane:** press **Ctrl+\\**, release the keys, then press **Ctrl+n**. Now you're in Normal mode and can type **`:q`** to close the terminal window. This also applies to the native terminal opened by `\\rt`.
+**To leave terminal-input mode and close the pane:** press **Ctrl+\**, release the keys, then press **Ctrl+n**. Now you're in Normal mode and can type **`:q`** to close the terminal window. This also applies to the native terminal opened by `\rt`.
 
 ## Debugging JavaScript and TypeScript
 
