@@ -54,6 +54,16 @@ require('blink.cmp').setup({
 local fzf = require('fzf-lua')
 fzf.setup({})
 require('neogit').setup({ integrations = { fzf_lua = true, diffview = true } })
-for key, action in pairs({ ff = 'files', fg = 'live_grep', fb = 'buffers', fh = 'helptags' }) do
-  vim.keymap.set('n', '<leader>' .. key, fzf[action], { desc = action })
+local fzf_pickers = {
+  ff = { action = 'files', desc = 'Find files' },
+  fg = { action = 'live_grep', desc = 'Live grep' },
+  fb = { action = 'buffers', desc = 'Find buffers' },
+  fh = { action = 'helptags', desc = 'Help tags' },
+  fr = { action = 'oldfiles', desc = 'Recent files' },
+  fw = { action = 'grep_cword', desc = 'Grep word under cursor' },
+  fd = { action = 'diagnostics_document', desc = 'Document diagnostics' },
+}
+for key, picker in pairs(fzf_pickers) do
+  vim.keymap.set('n', '<leader>' .. key, fzf[picker.action], { desc = picker.desc })
 end
+vim.keymap.set('n', '<leader><leader>', fzf.resume, { desc = 'Resume last picker' })
