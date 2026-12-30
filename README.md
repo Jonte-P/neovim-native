@@ -28,7 +28,7 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **Which-key** displays available keybindings.
 * **blink.cmp** provides completion with native `vim.snippet`, friendly-snippets, and custom JS/TS/Lua snippets. Documentation appears 350 ms after selecting a completion item, where available.
 * **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
-* **UI layout:** Lualine shows mode, Git branch and diff in a slim editor winbar, and filename/path, errors/warnings, active LSP, filetype and cursor position in the bottom statusline. Oil's sidebar has no winbar. Barbar hides automatically when only one buffer is listed, retains file icons, modified and diagnostic indicators, and has no ordinary close buttons or animations. Active buffers receive a clear left marker; existing buffer shortcuts remain unchanged.
+* **UI layout:** Lualine uses a single bottom statusline displaying mode, Git branch and diff, filename/path, errors/warnings, active LSP, filetype, and cursor position. There is no editor winbar. Barbar hides automatically when only one buffer is listed, retains file icons, modified and diagnostic indicators, and has no ordinary close buttons or animations. Active buffers receive a clear left marker; existing buffer shortcuts remain unchanged.
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
 * The Tree-sitter manager is installed but doesn't automatically build parsers.
 
