@@ -7,9 +7,8 @@ require('oil').setup({
     ['<CR>'] = { callback = function() require('config.oil_sidebar').select() end, desc = 'Open entry (in editor pane when using sidebar)' },
   },
 })
-require('lualine').setup({ options = { theme = 'auto' } })
 require('gitsigns').setup({})
-require('barbar').setup({ animation = true, clickable = true, auto_hide = false })
+require('config.ui')
 require('which-key').setup({})
 require('overseer').setup({})
 require('config.formatting')
