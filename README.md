@@ -28,8 +28,20 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **Which-key** displays available keybindings.
 * **blink.cmp** provides completion with native `vim.snippet`, friendly-snippets, and custom JS/TS/Lua snippets. Documentation appears 350 ms after selecting a completion item, where available.
 * **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
+* **UI layout:** Lualine shows mode, Git branch and diff in a slim editor winbar, and filename/path, errors/warnings, active LSP, filetype and cursor position in the bottom statusline. Oil's sidebar has no winbar. Barbar hides automatically when only one buffer is listed, retains file icons, modified and diagnostic indicators, and has no ordinary close buttons or animations. Active buffers receive a clear left marker; existing buffer shortcuts remain unchanged.
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
 * The Tree-sitter manager is installed but doesn't automatically build parsers.
+
+## Buffers and tabpages
+
+Use **buffers** for open files, **windows** for splits (including the Oil sidebar), and native **tabpages** for separate layouts rather than one tab per file. For example, keep coding/Oil in one tabpage, documentation in another, and a DAP/terminal layout in a third. Nothing is created automatically: this is an optional way to organize your session.
+
+* `:tabnew` creates another tabpage, and `:tabclose` closes the current one.
+* `gt` and `gT` move between tabpages. `:tabs` lists them.
+* `\\fb` searches buffers using fzf-lua; the existing Alt-number and buffer shortcuts still work.
+* Barbar shows the file bufferline only when more than one eligible buffer is open. Mouse clicks still switch buffers, but close buttons are hidden; use `Alt+c` or `:BufferClose` to close one.
+
+The appearance is defined in `lua/config/ui.lua`, using the existing Catppuccin palette. The two-level Lualine layout is inspired by the screenshot, not intended as a pixel-for-pixel reproduction.
 
 ## Snippets and completion
 
