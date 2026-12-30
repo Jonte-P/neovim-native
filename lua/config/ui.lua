@@ -1,5 +1,5 @@
--- Quiet, two-level status display inspired by the screenshot.
--- A slim winbar shows editing context; the bottom statusline shows file details.
+-- A single, minimal bottom statusline inspired by the screenshot.
+-- No editor winbar; Barbar remains responsible for the optional bufferline.
 local function lsp_status()
   if #vim.lsp.get_clients({ bufnr = 0 }) > 0 then
     return 'LSP'
@@ -14,17 +14,15 @@ require('lualine').setup({
     icons_enabled = true,
     component_separators = '',
     section_separators = '',
-    disabled_filetypes = {
-      winbar = { 'oil' },
-    },
   },
   sections = {
-    lualine_a = {},
-    lualine_b = {},
+    lualine_a = { 'mode' },
+    lualine_b = { 'branch' },
     lualine_c = {
       { 'filename', path = 1, symbols = { modified = ' ●', readonly = ' ', unnamed = '[No Name]' } },
     },
     lualine_x = {
+      { 'diff' },
       { 'diagnostics', sources = { 'nvim_diagnostic' }, sections = { 'error', 'warn' } },
       { lsp_status, color = { fg = '#89b4fa' } },
       { 'filetype', colored = false },
@@ -40,15 +38,6 @@ require('lualine').setup({
     lualine_y = {},
     lualine_z = {},
   },
-  winbar = {
-    lualine_a = { { 'mode', fmt = function(value) return value end } },
-    lualine_b = { 'branch' },
-    lualine_c = {},
-    lualine_x = { 'diff' },
-    lualine_y = {},
-    lualine_z = {},
-  },
-  inactive_winbar = {},
 })
 
 require('barbar').setup({
