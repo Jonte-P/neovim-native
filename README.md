@@ -19,7 +19,7 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 
 * The global leader is **backslash** (`\`); the local leader is **space**.
 * **`\t`** toggles a **32-column left Oil sidebar**, and **`\o`** opens [oil.nvim](https://github.com/stevearc/oil.nvim) normally in the current window. Pressing `Enter` on a directory navigates within the sidebar, while pressing `Enter` on a file opens it in an editor pane. Press `-` to navigate to the parent directory. When the first file replaces an untouched startup `[No Name]` buffer, that empty buffer is cleaned up automatically. Other buffers are preserved. Edit filenames and press `:w` to apply changes. `g?` displays Oil help. The sidebar is managed per tab, and will not close while it contains unsaved filesystem edits.
-* **`\ff`** searches files, **`\fg`** searches text, and **`\fb`** lists buffers using fzf-lua.
+* **fzf-lua**: `\ff` finds files, `\fg` live-greps text, `\fb` lists buffers, `\fh` searches help tags, `\fr` opens recent files, `\fw` greps the word under the cursor, `\fd` shows document diagnostics, and `\\` (leader twice) resumes the last picker.
 * **`\r`** opens an Overseer task picker and **`\rf`** toggles the task list.
 * **`\F`** formats the current file/selection with Conform; no automatic formatting on save.
 * **`\xx`** toggles project diagnostics and **`\xb`** toggles current-buffer diagnostics with Trouble.
