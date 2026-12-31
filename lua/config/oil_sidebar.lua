@@ -2,6 +2,7 @@
 -- State is per tab, so toggling in one tab does not affect another.
 local M = {}
 local sidebars = {}
+local editors = {}
 
 local function current_tab()
   return vim.api.nvim_get_current_tabpage()
@@ -14,6 +15,21 @@ local function sidebar()
   end
   sidebars[current_tab()] = nil
   return nil
+end
+
+-- Don't replace a terminal, floating picker, DAP pane, or another Oil buffer.
+local function is_editor(win, sidebar_win, tab)
+  if not win or not vim.api.nvim_win_is_valid(win) or win == sidebar_win then
+    return false
+  end
+  if vim.api.nvim_win_get_tabpage(win) ~= tab then
+    return false
+  end
+  if vim.api.nvim_win_get_config(win).relative ~= '' then
+    return false
+  end
+  local buf = vim.api.nvim_win_get_buf(win)
+  return vim.bo[buf].buftype == ''
 end
 
 function M.toggle()
@@ -33,6 +49,7 @@ function M.toggle()
 
   -- Avoid making the existing editing window an Oil window.
   local original = vim.api.nvim_get_current_win()
+  editors[current_tab()] = original
   vim.cmd('topleft 32vsplit')
   local win = vim.api.nvim_get_current_win()
   sidebars[current_tab()] = win
@@ -68,11 +85,14 @@ function M.select()
         return
       end
 
-      local target
-      for _, candidate in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
-        if candidate ~= win and vim.api.nvim_win_is_valid(candidate) then
-          target = candidate
-          break
+      local target = editors[tab]
+      if not is_editor(target, win, tab) then
+        target = nil
+        for _, candidate in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
+          if is_editor(candidate, win, tab) then
+            target = candidate
+            break
+          end
         end
       end
       if not target then
@@ -82,6 +102,7 @@ function M.select()
         vim.cmd('rightbelow vsplit')
         target = vim.api.nvim_get_current_win()
       end
+      editors[tab] = target
       local previous = vim.api.nvim_win_get_buf(target)
       -- Reuse the editing window. If it held Neovim's initial, untouched
       -- [No Name] buffer, remove that buffer from the buffer list as well.
