@@ -1,5 +1,5 @@
 vim.lsp.config('*', { capabilities = require('blink.cmp').get_lsp_capabilities() })
--- Setup language servers.
+-- Setup language servers. External servers must be installed via Mason or PATH.
 vim.lsp.enable('pyright')
 vim.lsp.enable('clangd')
 vim.lsp.enable('vtsls')
@@ -34,8 +34,5 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set('n', '<space>rn', vim.lsp.buf.rename, opts)
     vim.keymap.set({ 'n', 'v' }, '<space>ca', vim.lsp.buf.code_action, opts)
     vim.keymap.set('n', 'gr', vim.lsp.buf.references, opts)
-    vim.keymap.set('n', '<space>f', function()
-      vim.lsp.buf.format { async = true }
-    end, opts)
   end,
 })
