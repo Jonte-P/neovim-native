@@ -1,5 +1,5 @@
 -- A single, minimal bottom statusline inspired by the screenshot.
--- No editor winbar; Barbar remains responsible for the optional bufferline.
+-- No editor winbar; native tabpages provide the optional top tabline.
 local function lsp_status()
   if #vim.lsp.get_clients({ bufnr = 0 }) > 0 then
     return 'LSP'
@@ -40,21 +40,3 @@ require('lualine').setup({
   },
 })
 
-require('barbar').setup({
-  animation = false,
-  clickable = true,
-  auto_hide = 1,
-  maximum_padding = 2,
-  icons = {
-    button = false,
-    filetype = { enabled = true },
-    modified = { button = '●' },
-    diagnostics = {
-      [vim.diagnostic.severity.ERROR] = { enabled = true },
-      [vim.diagnostic.severity.WARN] = { enabled = true },
-    },
-    current = { separator = { left = '▎', right = ' ' } },
-    inactive = { separator = { left = ' ', right = ' ' } },
-    visible = { separator = { left = ' ', right = ' ' } },
-  },
-})
