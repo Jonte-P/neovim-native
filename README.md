@@ -21,27 +21,29 @@ Neovim **0.12+**, Git, and a Nerd Font of your choice (if you want icons).
 * **`\t`** toggles a **32-column left Oil sidebar**, and **`\o`** opens [oil.nvim](https://github.com/stevearc/oil.nvim) normally in the current window. Pressing `Enter` on a directory navigates within the sidebar, while pressing `Enter` on a file opens it in an editor pane. Press `-` to navigate to the parent directory. When the first file replaces an untouched startup `[No Name]` buffer, that empty buffer is cleaned up automatically. Other buffers are preserved. Edit filenames and press `:w` to apply changes. `g?` displays Oil help. The sidebar is managed per tab, and will not close while it contains unsaved filesystem edits.
 * **fzf-lua**: `\ff` finds files, `\fg` live-greps text, `\fb` lists buffers, `\fh` searches help tags, `\fr` opens recent files, `\fw` greps the word under the cursor, `\fd` shows document diagnostics, and `\\` (leader twice) resumes the last picker.
 * **`\r`** opens an Overseer task picker and **`\rf`** toggles the task list.
-* **`\F`** formats the current file/selection with Conform; no automatic formatting on save.
+* **`\F`** formats the current file/selection with Conform (including LSP fallback); the separate `<Space>f` LSP formatter was removed to avoid duplicate formatting paths. No automatic formatting on save.
 * **`\xx`** toggles project diagnostics and **`\xb`** toggles current-buffer diagnostics with Trouble.
 * **`\rt`** runs the current JavaScript or TypeScript test file using Node's built-in `node --test` runner. Use Overseer (`\r` and `\rf`) for general script execution, including tasks that read terminal input.
 * **DAP debugger**: `\db` toggle breakpoint, `\dc` start/continue, `\dn` step over, `\di` step into, `\do` step out, `\du` toggle debug UI, `\dq` terminate, and `\de` evaluate expression.
 * **Which-key** displays available keybindings.
 * **blink.cmp** provides completion with native `vim.snippet`, friendly-snippets, and custom JS/TS/Lua snippets. Documentation appears 350 ms after selecting a completion item, where available.
-* **Catppuccin**, **Barbar**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained.
-* **UI layout:** Lualine uses a single bottom statusline displaying mode, Git branch and diff, filename/path, errors/warnings, active LSP, filetype, and cursor position. There is no editor winbar. Barbar hides automatically when only one buffer is listed, retains file icons, modified and diagnostic indicators, and has no ordinary close buttons or animations. Active buffers receive a clear left marker; existing buffer shortcuts remain unchanged.
+* **Catppuccin**, **Lualine**, **Gitsigns**, **Neogit**, and **Typst Preview** are retained. Barbar has been removed in favour of native tabpages and fzf-lua buffers.
+* **UI layout:** Lualine keeps a single bottom statusline with mode, Git branch/diff, filename, diagnostics, LSP status, filetype, and cursor position. Native tabpages are shown at the top only if more than one exists (`showtabline=1`). Buffers are accessed through fzf-lua or native buffer commands, not a separate bufferline.
 * Native `vim.lsp` is enabled for Pyright, clangd, vtsls, zls, lua_ls, gopls, rust_analyzer, jdtls, and csharp_ls. The corresponding executables must be available on PATH.
 * The Tree-sitter manager is installed but doesn't automatically build parsers.
 
-## Buffers and tabpages
+## Buffers and tabpages (native)
 
-Use **buffers** for open files, **windows** for splits (including the Oil sidebar), and native **tabpages** for separate layouts rather than one tab per file. For example, keep coding/Oil in one tabpage, documentation in another, and a DAP/terminal layout in a third. Nothing is created automatically: this is an optional way to organize your session.
+Barbar is removed. **Buffers** are files, **windows** are splits (including Oil), and **tabpages** are workspace layouts. The native tabline is hidden until two or more tabpages exist.
 
-* `:tabnew` creates another tabpage, and `:tabclose` closes the current one.
-* `gt` and `gT` move between tabpages. `:tabs` lists them.
-* `\\fb` searches buffers using fzf-lua; the existing Alt-number and buffer shortcuts still work.
-* Barbar shows the file bufferline only when more than one eligible buffer is open. Mouse clicks still switch buffers, but close buttons are hidden; use `Alt+c` or `:BufferClose` to close one.
+* `\fb` or `Ctrl+p` opens the fzf-lua buffer picker; `:buffers` lists native buffers.
+* `Alt+,` and `Alt+.` cycle buffers with `:bprevious` and `:bnext`. `Alt+c` closes the current buffer using `:bdelete` (which respects unsaved changes).
+* `\tn` creates a tabpage; `\tc` closes the current tabpage; `\t]` and `\t[` move to next/previous tabpage. Native `gt`/`gT`, `:tabnew`, `:tabs`, and `:tabclose` also work.
+* The old Barbar-only shortcuts (`Alt+1`–`Alt+0`, buffer reordering, pinning and `<Space>b*` sorting) have been removed. There is no direct native equivalent for Barbar's pinning/order UI.
 
-The appearance is defined in `lua/config/ui.lua`, using the existing Catppuccin palette. The two-level Lualine layout is inspired by the screenshot, not intended as a pixel-for-pixel reproduction.
+Suggested layouts: tabpage 1 for coding and Oil, 2 for documentation, 3 for debugging/terminals. These are **not created automatically**; use tabpages only when they help.
+
+The bottom Lualine display is defined in `lua/config/ui.lua`. No additional bufferline plugin or custom tabline is needed.
 
 ## Snippets and completion
 
@@ -62,11 +64,11 @@ The `snippets/package.json` file maps each language to its JSON file. Edit these
 
 ## Running code with Overseer
 
-Open and save a standalone source file, then use `:OverseerRun` (or `\r`) and choose **Run current file**. This configuration supplies a task template for **Python, JavaScript (Node.js), Lua, Go, POSIX shell and PowerShell**. The interpreter must be installed and on PATH. Use `:OverseerToggle` or `\rf` to inspect tasks and output. For projects, Overseer also discovers supported project tasks such as npm and Cargo. If no task is available, check `:checkhealth overseer` and make sure you have opened a supported filetype. TypeScript requires a project-specific runner such as tsx and is not included in the standalone template.
+Open and save a standalone source file, then use `:OverseerRun` (or `\r`) and choose **Run current file**. This configuration supplies a task template for **Python, JavaScript (Node.js), TypeScript, Lua, Go, POSIX shell and PowerShell**. The interpreter must be installed and on PATH. Use `:OverseerToggle` or `\rf` to inspect tasks and output. For projects, Overseer also discovers supported project tasks such as npm and Cargo. If no task is available, check `:checkhealth overseer` and make sure you have opened a supported filetype. For TypeScript, the template uses `tsx` if it is on PATH; otherwise it uses Node.js 22.6+ with `--experimental-strip-types` (erasable syntax only). Project-local `tsx` can be used via npm scripts. The task saves the current file before launching.
 
 ## Formatting and interactive execution
 
-Formatting is manual: press `\F` or use `:lua require('conform').format({ async = true, lsp_format = 'fallback' })`. For JS/TS/JSON/HTML/CSS/Markdown and similar files, Conform uses Prettier when found; for Lua it uses StyLua. External formatters are **not installed** by `vim.pack`. Check with `:ConformInfo`. No format-on-save is enabled.
+Formatting is manual and uses a single Conform entry point: press `\F` or use `:lua require('conform').format({ async = true, lsp_format = 'fallback' })`. For JS/TS/JSON/HTML/CSS/Markdown and similar files, Conform uses Prettier when found; for Lua it uses StyLua. External formatters are **not installed** by `vim.pack`. Check with `:ConformInfo`. No format-on-save is enabled.
 
 For programs that read from standard input (for example, Node.js `readline`), use **Overseer**: run the desired task with `:OverseerRun` or `\r`, then open its terminal/output from the Overseer task list (`:OverseerToggle` or `\rf`). Enter terminal-input mode with `i` or `:startinsert` if needed. Overseer's terminal buffer can forward input to a running task; opening the task output after it has already finished will not restart the program. For more complex TypeScript execution use an npm/project task with `tsx`.
 
@@ -101,21 +103,21 @@ The debugger is intentionally configured **only for Node.js-based JavaScript/Typ
 
 ## Plugin management
 
-This configuration uses native `vim.pack` and does not wrap its update functionality.
+Use native `vim.pack`, with no third-party package manager or custom cleanup command.
 
-* **Install:** add a repository to `lua/config/packages.lua`, then restart Neovim.
-* **Update:** `:lua vim.pack.update()`.
+* **Install:** add a repository to `lua/config/packages.lua` and restart.
+* **Update:** `:packupdate` on newer Neovim; on versions without that command use `:lua vim.pack.update()`.
 * **Inspect:** `:lua vim.print(vim.pack.get())`.
-* **Remove a plugin:** delete its declaration and associated setup code, restart, then run `:lua vim.pack.del({'plugin-name'})`.
-* **Clean up unused plugins:** run **`:PackClean`**. This small, local convenience command shows the plugins that were *not registered by `vim.pack.add()` in the current session*, and asks for confirmation before removing them. It does not update plugins or touch unrelated plugin managers. Start a fresh Neovim session after editing the plugin list before cleaning.
+* **Remove:** delete the declaration and any setup code, restart, then use `:packdel plugin-name` on newer Neovim or `:lua vim.pack.del({'plugin-name'})` on Neovim 0.12.
+* **Remove inactive plugins:** after restarting, use `:packdel ++all` where available. Otherwise remove inactive plugins by name with `vim.pack.del()`. The old `:PackClean` shortcut has been removed.
 
-Note: `:packupdate` and `:packdel` are not available in Neovim 0.12.4. Use the Lua API commands above.
+After this update you can remove Barbar with `:packdel barbar.nvim` (or `:lua vim.pack.del({'barbar.nvim'})` on an older Neovim). Verify the plugin's installed name with `:lua vim.print(vim.pack.get())` if needed.
 
 Mason is installed automatically as a Neovim plugin. Use `:Mason` to open its interface, or `:MasonInstall vtsls lua-language-server` for JavaScript/TypeScript and Lua language servers. System-installed language servers are still supported. Mason installs external tools; native `vim.lsp` handles LSP configuration.
 
 The `gh()` helper in `packages.lua` simply turns `owner/repo` into a GitHub URL. It is not a package manager.
 
-Once plugins are installed, you can commit the generated `nvim-pack-lock.json` to keep Linux and Windows on the same plugin revisions. An actual lockfile is not included here until a successful runtime installation has resolved one.
+The committed `nvim-pack-lock.json` records plugin revisions for syncing Linux and Windows. Review changes to it when updating packages.
 
 ## Screenshot
 
