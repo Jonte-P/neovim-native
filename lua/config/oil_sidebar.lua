@@ -106,7 +106,7 @@ function M.select()
       local previous = vim.api.nvim_win_get_buf(target)
       -- Reuse the editing window. If it held Neovim's initial, untouched
       -- [No Name] buffer, remove that buffer from the buffer list as well.
-      -- vim_win_set_buf() alone leaves the empty buffer behind in Barbar.
+      -- vim_win_set_buf() alone leaves that empty buffer in the buffer list.
       local disposable = previous ~= buf
         and vim.api.nvim_buf_is_valid(previous)
         and vim.bo[previous].buftype == ''
