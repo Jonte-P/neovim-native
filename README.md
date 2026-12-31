@@ -38,7 +38,7 @@ Barbar is removed. **Buffers** are files, **windows** are splits (including Oil)
 
 * `\fb` or `Ctrl+p` opens the fzf-lua buffer picker; `:buffers` lists native buffers.
 * `Alt+,` and `Alt+.` cycle buffers with `:bprevious` and `:bnext`. `Alt+c` closes the current buffer using `:bdelete` (which respects unsaved changes).
-* `\tn` creates a tabpage; `\tc` closes the current tabpage; `\t]` and `\t[` move to next/previous tabpage. Native `gt`/`gT`, `:tabnew`, `:tabs`, and `:tabclose` also work.
+* `\wn` creates a tabpage; `\wc` closes the current tabpage; `\w]` and `\w[` move to next/previous tabpage. Native `gt`/`gT`, `:tabnew`, `:tabs`, and `:tabclose` also work.
 * The old Barbar-only shortcuts (`Alt+1`–`Alt+0`, buffer reordering, pinning and `<Space>b*` sorting) have been removed. There is no direct native equivalent for Barbar's pinning/order UI.
 
 Suggested layouts: tabpage 1 for coding and Oil, 2 for documentation, 3 for debugging/terminals. These are **not created automatically**; use tabpages only when they help.
