@@ -7,6 +7,23 @@ local commands = {
   javascript = function(file)
     return { 'node', file }
   end,
+  typescript = function(file)
+    -- Prefer a globally available tsx when present; otherwise use native
+    -- Node type stripping for standalone TS with erasable syntax.
+    if vim.fn.executable('tsx') == 1 then
+      return { 'tsx', file }
+    end
+    if vim.fn.executable('node') ~= 1 then
+      error('Install Node.js 22.6+ or tsx to run TypeScript')
+    end
+    local version = vim.fn.system({ 'node', '--version' })
+    local major, minor = version:match('v(%d+)%.(%d+)')
+    major, minor = tonumber(major), tonumber(minor)
+    if not major or major < 22 or (major == 22 and minor < 6) then
+      error('TypeScript needs tsx on PATH or Node.js 22.6+ for type stripping')
+    end
+    return { 'node', '--experimental-strip-types', file }
+  end,
   lua = function(file)
     return { 'lua', file }
   end,
@@ -32,6 +49,8 @@ return {
     if file == '' then
       error('Save this file before running it')
     end
+    -- Ensure the task runs the latest saved version of the source file.
+    vim.cmd('update')
     local build = commands[vim.bo.filetype]
     local cmd = build(file)
     if vim.fn.executable(cmd[1]) ~= 1 then
