@@ -5,3 +5,6 @@ vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.signcolumn = 'yes'
 vim.opt.scrolloff = 4
+
+-- Show native tabpages only when multiple workspace layouts exist.
+vim.opt.showtabline = 1
