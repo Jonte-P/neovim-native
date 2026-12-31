@@ -23,7 +23,7 @@ map('n', '<C-p>', function()
 end, { desc = 'Find buffers' })
 
 -- Native tabpages are layouts (not a separate buffer for every file).
-map('n', '<leader>tn', '<Cmd>tabnew<CR>', { desc = 'New workspace tab' })
-map('n', '<leader>tc', '<Cmd>tabclose<CR>', { desc = 'Close workspace tab' })
-map('n', '<leader>t]', '<Cmd>tabnext<CR>', { desc = 'Next workspace tab' })
-map('n', '<leader>t[', '<Cmd>tabprevious<CR>', { desc = 'Previous workspace tab' })
+map('n', '<leader>wn', '<Cmd>tabnew<CR>', { desc = 'New workspace tab' })
+map('n', '<leader>wc', '<Cmd>tabclose<CR>', { desc = 'Close workspace tab' })
+map('n', '<leader>w]', '<Cmd>tabnext<CR>', { desc = 'Next workspace tab' })
+map('n', '<leader>w[', '<Cmd>tabprevious<CR>', { desc = 'Previous workspace tab' })
